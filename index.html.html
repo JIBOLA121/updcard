@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recharge Card App</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        input, select, button{
+            padding: 8px;
+            margin: 5px;
+        }
+
+        .card{
+            border: 1px solid black;
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Recharge Card App</h2>
+
+    <select id="network">
+        <option>MTN</option>
+        <option>Glo</option>
+        <option>Airtel</option>
+        <option>9mobile</option>
+    </select>
+
+    <input type="number" id="amount" placeholder="Amount">
+
+    <button onclick="addCard()">Generate Card</button>
+
+    <div id="cards"></div>
+
+    <script>
+
+        let cards = [];
+
+        function addCard(){
+
+            let network = document.getElementById("network").value;
+            let amount = document.getElementById("amount").value;
+
+            let pin = Math.floor(100000000000 + Math.random() * 900000000000);
+            if (amount=== " ") {
+                alert ("are you mad? Enter an amount")
+            }
+            let card = {
+                network: network,
+                amount: amount,
+                pin: pin,
+                balance: amount,
+                status: "Unused"
+            };
+
+            cards.push(card);
+
+            displayCards();
+
+            document.getElementById("amount").value = "";
+        }
+
+        function useCard(index){
+
+            cards[index].status = "Used";
+            cards[index].balance = 0;
+
+            displayCards();
+        }
+
+        function displayCards(){
+
+            let output = "";
+
+            for(let i = 0; i < cards.length; i++){
+
+                output += `
+                <div class="card">
+                    Network: ${cards[i].network}<br>
+                    Amount: ₦${cards[i].amount}<br>
+                    PIN: ${cards[i].pin}<br>
+                    Balance: ₦${cards[i].balance}<br>
+                    Status: ${cards[i].status}<br><br>
+
+                    <button onclick="useCard(${i})">
+                        Mark as Used
+                    </button>
+                </div>
+                `;
+            }
+
+            document.getElementById("cards").innerHTML = output;
+        }
+
+    </script>
+
+</body>
+</html>
